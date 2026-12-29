@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Text Portrait — Typography Art Studio</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#studio">Skip to studio</a>
+
+    <header class="top-nav">
+      <div class="container nav-inner">
+        <a href="#top" class="brand">
+          <span class="brand-name">Text Portrait</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#overview" class="nav-link">Overview</a>
+          <a href="#studio" class="nav-link" id="nav-image-link">Image Portrait</a>
+          <a href="#studio" class="nav-link" id="nav-video-link">Video Portrait</a>
+        </nav>
+
+        <span class="privacy-note">Processed locally — files stay on your device</span>
+      </div>
+    </header>
+
+    <section id="overview" class="intro-section">
+      <div class="container intro-grid">
+        <div class="intro-copy">
+          <p class="eyebrow">Typography Studio</p>
+          <h1>Turn photos and videos into portraits made of words.</h1>
+          <p class="intro-lead">
+            Upload a photograph or short clip, enter any words in English or Hindi, and render crisp typographic artwork directly in your browser.
+          </p>
+          <div class="intro-actions">
+            <a href="#studio" id="start-creating-btn" class="btn btn-primary">Start creating</a>
+            <button type="button" id="start-video-btn" class="btn btn-secondary">Try Video Portrait</button>
+          </div>
+          <div class="tool-summary">
+            <button type="button" class="tool-card" id="intro-card-image">
+              <strong>Image Portrait</strong>
+              <span>High-resolution PNG posters up to A2 (300 dpi)</span>
+            </button>
+            <button type="button" class="tool-card" id="intro-card-video">
+              <strong>Video Portrait</strong>
+              <span>Frame-consistent MP4 motion typography</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-wrap" aria-label="Example text portrait styles">
+          <figure class="specimen">
+            <canvas class="specimen-canvas" data-specimen="photo" width="220" height="260" aria-hidden="true"></canvas>
+            <figcaption>Photo colours · Clean sans</figcaption>
+          </figure>
+          <figure class="specimen">
+            <canvas class="specimen-canvas" data-specimen="bw" width="220" height="260" aria-hidden="true"></canvas>
+            <figcaption>Monochrome · Classic serif</figcaption>
+          </figure>
+          <figure class="specimen">
+            <canvas class="specimen-canvas" data-specimen="custom" width="220" height="260" aria-hidden="true"></canvas>
+            <figcaption>Custom ink · Warm paper</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <main id="studio" class="studio-section">
+      <div class="container studio-grid">
+        <aside class="controls-column" aria-label="Editor controls">
+          <div class="mode-switch" role="tablist" aria-label="Creation mode">
+            <button type="button" id="tab-image" class="mode-tab active" role="tab" aria-selected="true">
+              Image Portrait
+            </button>
+            <button type="button" id="tab-video" class="mode-tab" role="tab" aria-selected="false">
+              Video Portrait
+            </button>
+          </div>
+
+          <div id="error-banner" class="notice notice-error hidden" role="alert">
+            <p id="error-message" class="notice-text"></p>
+            <div id="size-fallback-actions" class="fallback-actions hidden"></div>
+            <details id="error-details-wrap" class="tech-details hidden">
+              <summary>Technical details</summary>
+              <code id="error-details"></code>
+            </details>
+          </div>
+
+          <div id="info-banner" class="notice notice-info hidden" role="status" aria-live="polite"></div>
+
+          <form id="controls-form" novalidate>
+            <!-- Upload Section -->
+            <div class="control-group">
+              <h2 class="group-title">1. Source file</h2>
+
+              <div id="image-upload-section">
+                <label for="photo-input" class="sr-only">Upload photo (JPG or PNG, max 10 MB)</label>
+                <div
+                  id="dropzone"
+                  class="dropzone"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Choose or drop a JPG or PNG photo"
+                >
+                  <input
+                    id="photo-input"
+                    type="file"
+                    accept="image/jpeg,image/png,.jpg,.jpeg,.png"
+                    class="sr-only"
+                  />
+                  <span class="dropzone-title" id="dropzone-title">Drop a JPG or PNG photo, or click to browse</span>
+                  <span class="dropzone-meta" id="dropzone-meta">Maximum 10 MB · Sharp front-facing portraits work best</span>
+                </div>
+                <div id="photo-file-bar" class="file-actions hidden">
+                  <button type="button" id="replace-photo-btn" class="btn btn-quiet btn-sm">Replace photo</button>
+                  <button type="button" id="remove-photo-btn" class="btn btn-quiet btn-sm">Remove</button>
+                </div>
+              </div>
+
+              <div id="video-upload-section" class="hidden">
+                <label for="video-input" class="sr-only">Upload video (MP4, WebM, or MOV, max 100 MB)</label>
+                <div
+                  id="video-dropzone"
+                  class="dropzone"
+                  tabindex="0"
+                  role="button"
+                  aria-label="Choose or drop an MP4, WebM, or MOV video"
+                >
+                  <input
+                    id="video-input"
+                    type="file"
+                    accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov"
+                    class="sr-only"
+                  />
+                  <span class="dropzone-title" id="video-dropzone-title">Drop an MP4, WebM, or MOV video, or click to browse</span>
+                  <span class="dropzone-meta" id="video-dropzone-meta">Maximum 100 MB · Short portrait clips render fastest</span>
+                </div>
+                <div id="source-video-wrap" class="source-video-wrap hidden">
+                  <video id="source-video-preview" class="source-video" controls muted playsinline></video>
+                  <div class="file-actions">
+                    <button type="button" id="replace-video-btn" class="btn btn-quiet btn-sm">Replace video</button>
+                    <button type="button" id="remove-video-btn" class="btn btn-quiet btn-sm">Remove video</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Basic Text & Colour Settings -->
+            <div class="control-group">
+              <h2 class="group-title">2. Text &amp; appearance</h2>
+
+              <div class="field">
+                <div class="label-row">
+                  <label for="text-input">Words</label>
+                  <span id="char-count" class="counter" aria-live="polite">0 / 200</span>
+                </div>
+                <textarea
+                  id="text-input"
+                  rows="2"
+                  maxlength="200"
+                  placeholder="Enter a name, phrase, or Hindi text (e.g. नमस्ते)..."
+                  aria-describedby="text-help"
+                ></textarea>
+                <p id="text-help" class="field-help">
+                  Supports English and Hindi (auto-switches to Noto Sans Devanagari).
+                </p>
+                <p id="hindi-badge" class="lang-badge hidden">Hindi detected — Noto Sans Devanagari active</p>
+              </div>
+
+              <div class="grid-2">
+                <div class="field">
+                  <label for="font-select">Font</label>
+                  <select id="font-select">
+                    <option value="clean">Clean (Noto Sans)</option>
+                    <option value="classic">Classic (Playfair Display)</option>
+                    <option value="handwriting">Handwriting (Caveat)</option>
+                  </select>
+                </div>
+
+                <div id="image-size-field" class="field">
+                  <label for="size-select">Output size</label>
+                  <select id="size-select">
+                    <option value="screen">Screen (2000 px)</option>
+                    <option value="a4">A4 print (3508 px)</option>
+                    <option value="a3">A3 print (4961 px)</option>
+                    <option value="a2">A2 poster (7016 px)</option>
+                  </select>
+                  <span id="output-dims" class="field-help"></span>
+                </div>
+
+                <div id="video-basic-size-field" class="field hidden">
+                  <label for="video-size">Video resolution</label>
+                  <select id="video-size">
+                    <option value="480p">480p (Fast)</option>
+                    <option value="720p" selected>720p (Balanced)</option>
+                    <option value="1080p">1080p (Sharp)</option>
+                  </select>
+                </div>
+              </div>
+
+              <fieldset class="field fieldset">
+                <legend>Text colour</legend>
+                <div class="segmented">
+                  <label class="seg-option">
+                    <input type="radio" name="style" value="photo" checked />
+                    <span>Photo colours</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="style" value="bw" />
+                    <span>Black &amp; white</span>
+                  </label>
+                  <label class="seg-option">
+                    <input type="radio" name="style" value="custom" />
+                    <span>Custom</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="grid-2">
+                <div id="custom-color-field" class="field hidden">
+                  <label for="custom-color">Custom colour</label>
+                  <div class="color-row">
+                    <input id="custom-color" type="color" value="#2B4C7E" />
+                    <span id="custom-color-hex" class="hex-code">#2B4C7E</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="bg-color">Background</label>
+                  <div class="color-row">
+                    <input id="bg-color" type="color" value="#000000" />
+                    <span id="bg-color-hex" class="hex-code">#000000</span>
+                    <div class="swatches" role="group" aria-label="Preset background colours">
+                      <button type="button" class="swatch" data-bg="#000000" style="background:#000000" title="Black" aria-label="Black background"></button>
+                      <button type="button" class="swatch" data-bg="#ffffff" style="background:#ffffff" title="White" aria-label="White background"></button>
+                      <button type="button" class="swatch" data-bg="#f5f0e6" style="background:#f5f0e6" title="Warm paper" aria-label="Warm paper background"></button>
+                      <button type="button" class="swatch" data-bg="#1e293b" style="background:#1e293b" title="Slate" aria-label="Slate background"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="video-basic-duration-field" class="field hidden">
+                <div class="label-row">
+                  <label for="video-duration">Clip duration (seconds, max 30)</label>
+                  <span id="video-frame-estimate" class="counter"></span>
+                </div>
+                <input id="video-duration" type="number" min="1" max="30" step="0.5" value="5" />
+              </div>
+            </div>
+
+            <!-- Collapsible Advanced Settings -->
+            <details class="advanced-panel">
+              <summary class="advanced-summary">Advanced settings (size, density &amp; detail)</summary>
+              <div class="advanced-body">
+                <div class="field">
+                  <div class="label-row">
+                    <label for="letter-size">Text size</label>
+                    <span id="letter-size-value" class="counter">24 px</span>
+                  </div>
+                  <input id="letter-size" type="range" min="12" max="56" step="1" value="24" />
+                </div>
+
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="density-select">Text density &amp; spacing</label>
+                    <select id="density-select">
+                      <option value="tight">Tight</option>
+                      <option value="normal" selected>Normal</option>
+                      <option value="loose">Loose</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="detail-select">Portrait detail</label>
+                    <select id="detail-select">
+                      <option value="off">Off (uniform)</option>
+                      <option value="standard" selected>Standard</option>
+                      <option value="high">High (extra fine)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="toggles">
+                  <label class="toggle-row" for="remove-bg">
+                    <input id="remove-bg" type="checkbox" checked />
+                    <span>Remove background around subject</span>
+                  </label>
+                </div>
+
+                <div id="video-advanced-section" class="hidden">
+                  <div class="field">
+                    <label for="video-fps">Frame rate</label>
+                    <select id="video-fps">
+                      <option value="10">10 fps (Faster)</option>
+                      <option value="15" selected>15 fps (Default)</option>
+                      <option value="24">24 fps (Smooth)</option>
+                      <option value="30">30 fps (High)</option>
+                    </select>
+                  </div>
+
+                  <div class="toggles">
+                    <label class="toggle-row" for="keep-audio">
+                      <input id="keep-audio" type="checkbox" checked />
+                      <span>Include original audio (when supported)</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </details>
+
+            <!-- Primary Actions -->
+            <div id="image-actions" class="actions">
+              <button id="render-btn" type="submit" class="btn btn-secondary">Render preview</button>
+              <button id="download-btn" type="button" class="btn btn-primary" disabled>
+                Download PNG
+              </button>
+            </div>
+
+            <div id="video-actions" class="actions hidden">
+              <button id="render-video-btn" type="button" class="btn btn-primary" disabled>
+                Render Video
+              </button>
+              <button id="cancel-video-btn" type="button" class="btn btn-secondary hidden">
+                Cancel
+              </button>
+              <button id="download-video-btn" type="button" class="btn btn-primary hidden">
+                Download Video
+              </button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Large Centered Preview Area -->
+        <section id="preview-section" class="preview-column" aria-label="Artwork preview">
+          <div class="preview-bar">
+            <div id="status-row" class="status-row" role="status" aria-live="polite">
+              <span id="spinner" class="spinner hidden" aria-hidden="true"></span>
+              <span id="status-text">Upload a JPG or PNG photo and enter your words to begin.</span>
+            </div>
+          </div>
+
+          <div id="video-progress-wrap" class="progress-wrap hidden">
+            <progress id="video-progress" value="0" max="100"></progress>
+            <span id="video-progress-pct" class="counter">0%</span>
+          </div>
+
+          <div class="preview-stage" id="preview-stage">
+            <div id="empty-placeholder" class="empty-state">
+              <p class="empty-title">Ready to create</p>
+              <ol class="empty-steps">
+                <li>Upload a clear portrait photo or short video clip.</li>
+                <li>Type a name, quote, or Hindi phrase on the left.</li>
+                <li>Preview your typographic portrait here and download.</li>
+              </ol>
+            </div>
+
+            <canvas
+              id="preview-canvas"
+              class="preview-media hidden"
+              aria-label="Rendered text portrait preview"
+            ></canvas>
+
+            <video
+              id="video-output"
+              class="preview-media hidden"
+              controls
+              playsinline
+              aria-label="Rendered text portrait video"
+            ></video>
+          </div>
+
+          <div id="export-bar" class="export-bar hidden" aria-label="Export details">
+            <div class="export-meta">
+              <span class="export-pill" id="export-format">PNG</span>
+              <span id="export-resolution" class="export-info"></span>
+              <span id="export-file-size" class="export-info"></span>
+            </div>
+            <div class="export-actions">
+              <button type="button" id="render-again-btn" class="btn btn-secondary btn-sm">Render again</button>
+              <button type="button" id="export-download-btn" class="btn btn-primary btn-sm">Download</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>All image and video rendering runs locally in your browser using Canvas, MediaPipe Vision, and WebCodecs.</p>
+        <p>Fonts: Noto Sans, Playfair Display, Caveat, and Noto Sans Devanagari (SIL Open Font License — see <code>fonts/</code>).</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
