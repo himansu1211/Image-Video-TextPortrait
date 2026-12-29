@@ -1,0 +1,15 @@
+# Dependencies and build outputs
+node_modules/
+web/node_modules/
+web/dist/
+
+# Python virtual environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local artifacts and OS files
+.DS_Store
+Thumbs.db
+*.log
